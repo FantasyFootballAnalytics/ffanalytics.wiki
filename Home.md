@@ -10,6 +10,6 @@ To update the `standard.rda` (or `sysdata.rds`?) file, you will have to update t
 
 If you look at the results from running scrape_data you will see that some players will have values in the `src_id` column but no value in the `id` column. This would be the players that would need to be added/updated in the `ffanalytics::::player_ids` object.
 
-This player_directories script will parse player directories for CBS, FFToday, Fantasypros and NFL.  Make sure you load the `ffanalytics` package first to have access to `tidyverse` and `rvest`.  The command to create the sysdata.rda file is `usethis::use_data(player_ids, overwrite = TRUE, internal = TRUE)`. This command needs to be executed from the package root folder.
+This `player_directories` script will parse player directories for CBS, FFToday, Fantasypros and NFL.  Make sure you load the `ffanalytics` package first to have access to `tidyverse` and `rvest`.  The command to create the sysdata.rda file is `usethis::use_data(player_ids, overwrite = TRUE, internal = TRUE)`. This command needs to be executed from the package root folder.
 
 f you want to do a quick check to see if there are new players that needs to be added to the `ffanalytics:::player_ids` table then you can run `player_table %>% filter(!(id %in% ffanalytics:::player_ids$id))`
